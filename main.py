@@ -466,12 +466,12 @@ def main():
     cv, bottom = draw_page()
     print("page bottom y =", bottom)
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    paths = []
-    if os.path.isdir("/output"):
-        paths.append("/output/entry.png")
-    paths.append(os.path.join(script_dir, "news.png"))
     if len(sys.argv) > 1:
-        paths.append(sys.argv[1])
+        paths = [sys.argv[1]]
+    elif os.environ.get("MAKEFUN_OUTPUT_DIR"):
+        paths = [os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.png")]
+    else:
+        paths = [os.path.join(script_dir, "news.png")]
     sizes = []
     for p in paths:
         sizes.append((p, write_png(cv, p)))
